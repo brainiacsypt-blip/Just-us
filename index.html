@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08080B">
+  <title>Just Us · Princess Cinema</title>
+  <meta name="description" content="A private movie-date for two.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Just Us, home"><span>Just Us</span><span data-icon="heart" data-size="14"></span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html" aria-current="page">Cinema</a>
+        <a href="letters.html">Letters</a>
+      </nav>
+      <div class="avatar" aria-hidden="true">J</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-label="Tonight's pick">
+      <img class="hero-bg" id="heroBg" alt="" hidden>
+      <div class="wrap hero-inner">
+        <span class="eyebrow">Tonight's pick</span>
+        <h1 id="heroTitle"></h1>
+        <div class="hero-meta" id="heroMeta"></div>
+        <p class="overview" id="heroOverview"></p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroPlan" type="button"><span data-icon="heart" data-size="18"></span>Plan our movie date</button>
+          <button class="btn btn-glass" id="heroInfo" type="button"><span data-icon="info" data-size="18"></span>More info</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="search" aria-label="Search movies">
+        <div class="search-box" id="searchBox">
+          <span data-icon="search" data-size="18"></span>
+          <label class="visually-hidden" for="searchInput">Search movies</label>
+          <input id="searchInput" type="search" placeholder="Search all movies" autocomplete="off" enterkeyhint="search" spellcheck="false">
+          <button class="search-clear" id="searchClear" type="button" aria-label="Clear search"><span data-icon="x" data-size="18"></span></button>
+        </div>
+        <p class="search-hint">Not in the list? Type its name and pick it as a custom movie.</p>
+      </section>
+
+      <div class="rows" id="rows"></div>
+      <section class="results" id="results" hidden aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>Made by Vishal, for Jyoti.</p>
+      <p>Posters and short descriptions are loaded from <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>. Posters belong to their respective studios.</p>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="index.html" aria-current="page"><span data-icon="film" data-size="22"></span>Cinema</a>
+    <a href="letters.html"><span data-icon="mail" data-size="22"></span>Letters</a>
+  </nav>
+
+  <!-- Movie details -->
+  <dialog id="detailDialog" class="modal" aria-labelledby="detailTitle">
+    <div class="sheet detail">
+      <button class="icon-btn close" type="button" data-close aria-label="Close"><span data-icon="x" data-size="20"></span></button>
+      <div class="detail-hero"><img id="detailBackdrop" alt="" hidden></div>
+      <div class="detail-body">
+        <div class="detail-head">
+          <div class="detail-poster" id="detailPoster"></div>
+          <div>
+            <h2 id="detailTitle"></h2>
+            <p class="meta" id="detailMeta"></p>
+          </div>
+        </div>
+        <p class="overview" id="detailOverview"></p>
+        <button class="btn btn-primary" id="detailPlan" type="button"><span data-icon="heart" data-size="18"></span>Watch this with my boyfriend</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Plan the date -->
+  <dialog id="planDialog" class="modal" aria-labelledby="planQ">
+    <form class="sheet plan" id="planForm" novalidate>
+      <button class="icon-btn close" type="button" data-close aria-label="Close"><span data-icon="x" data-size="20"></span></button>
+      <div class="plan-movie">
+        <div class="mini-poster" id="planPoster"></div>
+        <div>
+          <p class="eyebrow">Movie date</p>
+          <p class="plan-movie-title" id="planMovieTitle"></p>
+        </div>
+      </div>
+      <h2 class="plan-q" id="planQ">Princess, when are we watching this?</h2>
+      <div class="field-row">
+        <label class="field"><span>Date</span><input type="date" id="planDate" required></label>
+        <label class="field"><span>Preferred time</span><input type="time" id="planTime" required></label>
+      </div>
+      <fieldset class="field">
+        <legend>Snacks or food you would love</legend>
+        <div class="chips" id="snackChips"></div>
+        <label class="visually-hidden" for="planSnackCustom">Something else you would love</label>
+        <input type="text" id="planSnackCustom" maxlength="60" placeholder="Or type something of your own">
+      </fieldset>
+      <label class="field">
+        <span>Any special wishes for tonight?</span>
+        <textarea id="planWishes" rows="2" maxlength="90" placeholder="Optional"></textarea>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Generate our movie ticket</button>
+    </form>
+  </dialog>
+
+  <!-- Ticket -->
+  <dialog id="ticketDialog" class="modal" aria-labelledby="ticketTitle">
+    <div class="sheet ticket-sheet">
+      <button class="icon-btn close" type="button" data-close aria-label="Close"><span data-icon="x" data-size="20"></span></button>
+      <p class="eyebrow">Just Us Cinema</p>
+      <h2 id="ticketTitle">Your ticket is ready</h2>
+      <div class="ticket-wrap" id="ticketWrap"></div>
+      <div class="ticket-actions">
+        <button class="btn btn-primary" id="btnDownload" type="button" disabled><span data-icon="download" data-size="18"></span>Download Ticket</button>
+        <button class="btn btn-glass" id="btnShare" type="button" disabled><span data-icon="share-2" data-size="18"></span>Send to My Boyfriend</button>
+      </div>
+      <p class="ticket-status" id="ticketStatus" role="status" aria-live="polite"></p>
+      <div class="share-fallback" id="shareFallback" hidden>
+        <p>This browser can't share the image directly. Send the details on WhatsApp, then attach the downloaded ticket to the chat.</p>
+        <div class="btns">
+          <a class="btn btn-primary" id="btnWhatsApp" href="#" target="_blank" rel="noopener"><span data-icon="message-circle" data-size="18"></span>Share details on WhatsApp</a>
+          <button class="btn btn-glass" id="btnDownload2" type="button"><span data-icon="download" data-size="18"></span>Download ticket</button>
+        </div>
+      </div>
+      <button class="btn btn-ghost ticket-back" id="btnBack" type="button"><span data-icon="chevron-left" data-size="18"></span>Change details</button>
+    </div>
+  </dialog>
+
+  <script src="js/common.js"></script>
+  <script src="data/movies.js"></script>
+  <script src="js/posters.js"></script>
+  <script src="js/ticket.js"></script>
+  <script src="js/cinema.js"></script>
+</body>
+</html>

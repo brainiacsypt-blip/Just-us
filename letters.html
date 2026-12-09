@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08080B">
+  <title>Just Us · Open When Letters</title>
+  <meta name="description" content="Letters for whenever you need me.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Just Us, home"><span>Just Us</span><span data-icon="heart" data-size="14"></span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html">Cinema</a>
+        <a href="letters.html" aria-current="page">Letters</a>
+      </nav>
+      <div class="avatar" aria-hidden="true">J</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Open when letters</span>
+      <h1>Whenever you need me.</h1>
+      <p>A little piece of my heart, always within your reach.</p>
+    </header>
+    <section class="envelopes" id="envelopes" aria-label="Letters"></section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap"><p>Made by Vishal, for Jyoti.</p></div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="index.html"><span data-icon="film" data-size="22"></span>Cinema</a>
+    <a href="letters.html" aria-current="page"><span data-icon="mail" data-size="22"></span>Letters</a>
+  </nav>
+
+  <dialog id="letterDialog" class="modal" aria-labelledby="letterTitle">
+    <div class="sheet letter-sheet">
+      <div class="letter-flap" aria-hidden="true"></div>
+      <button class="icon-btn close" type="button" data-close aria-label="Close letter"><span data-icon="x" data-size="20"></span></button>
+      <article class="letter">
+        <div class="letter-head">
+          <div class="seal-sm" id="letterSeal" aria-hidden="true"></div>
+          <div>
+            <small id="letterPrefix"></small>
+            <h2 id="letterTitle"></h2>
+          </div>
+        </div>
+        <div class="letter-body" id="letterBody"></div>
+        <p class="letter-sign" id="letterSign"></p>
+      </article>
+    </div>
+  </dialog>
+
+  <script src="js/common.js"></script>
+  <script src="data/letters-content.js"></script>
+  <script src="js/letters.js"></script>
+</body>
+</html>
