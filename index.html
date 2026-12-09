@@ -11,8 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/cinema-redesign.css">
 </head>
-<body>
+<body class="cinema-page">
   <header class="nav">
     <div class="wrap">
       <a class="brand" href="index.html" aria-label="Just Us, home"><span>Just Us</span><span data-icon="heart" data-size="14"></span></a>
@@ -50,7 +51,7 @@
         <p class="search-hint">Search the global catalogue or choose a custom movie.</p>
       </section>
 
-      <p id="catalogueStatus" class="muted" role="status">Loading global catalogue…</p><div class="rows" id="rows"></div>
+      <div class="browse-heading"><span class="eyebrow">THE GOOD STUFF</span><h2>Find our next movie</h2></div><div id="categoryTabs" class="category-tabs" aria-label="Browse categories"></div><p id="catalogueStatus" class="muted" role="status">Loading global catalogue…</p><div class="rows" id="rows"></div>
       <section class="results" id="results" hidden aria-live="polite"></section>
     </div>
   </main>
@@ -80,7 +81,7 @@
             <p class="meta" id="detailMeta"></p>
           </div>
         </div>
-        <p class="overview" id="detailOverview"></p>
+        <p class="overview" id="detailOverview"></p><div id="detailExtra" class="detail-extra" aria-live="polite"></div>
         <button class="btn btn-primary" id="detailPlan" type="button"><span data-icon="heart" data-size="18"></span>Watch this with my boyfriend</button>
       </div>
     </div>
@@ -144,8 +145,8 @@
   <script src="js/posters.js"></script>
   <script src="js/ticket.js"></script>
   <script type="module">
-let getMovies, searchMovies;
-try { ({getMovies, searchMovies} = await import('./services/jmdb.js')); }
+let getMovies, searchMovies, getDetails;
+try { ({getMovies, searchMovies, getDetails} = await import('./services/jmdb.js')); }
 catch (error) { console.error('TMDB service unavailable', error); getMovies = searchMovies = async () => { throw error; }; }
 /* Princess Cinema: banner, collections, search, movie sheet, date planning */
 (function () {
@@ -172,7 +173,7 @@ catch (error) { console.error('TMDB service unavailable', error); getMovies = se
   function norm(s) { return String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function imgUrl(path, size) { if (!path) return null; return /^https?:\/\//.test(path) ? path : BASE + size + path; }
   function runtimeText(min) { return min ? Math.floor(min / 60) + 'h ' + (min % 60) + 'm' : ''; }
-  function metaText(m) { return [m.year || '', runtimeText(m.runtime)].filter(Boolean).join(' · '); }
+  function metaText(m) { return [m.rating != null ? '★ '+Number(m.rating).toFixed(1)+'/10 TMDB' : '', m.year || '', m.mediaType === 'tv' ? 'Series' : 'Movie', runtimeText(m.runtime)].filter(Boolean).join(' · '); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 
@@ -207,7 +208,7 @@ catch (error) { console.error('TMDB service unavailable', error); getMovies = se
     b.setAttribute('aria-label', m.title + (m.year ? ' (' + m.year + ')' : ''));
     b.appendChild(posterNode(m, 'w342'));
     var t = document.createElement('span'); t.className = 'card-title'; t.textContent = m.title;
-    var y = document.createElement('span'); y.className = 'card-year'; y.textContent = m.year || '';
+    var y = document.createElement('span'); y.className = 'card-year'; y.textContent = [m.year, m.mediaType === 'tv' ? 'Series' : 'Movie', m.rating != null ? '★ '+Number(m.rating).toFixed(1) : ''].filter(Boolean).join(' · ');
     b.appendChild(t); b.appendChild(y);
     return b;
   }
@@ -229,14 +230,14 @@ catch (error) { console.error('TMDB service unavailable', error); getMovies = se
     $('heroTitle').textContent = hero.title;
     var meta = $('heroMeta');
     meta.innerHTML = '';
-    [hero.year, runtimeText(hero.runtime)].filter(Boolean).forEach(function (t, i) {
+    [hero.year, hero.rating != null ? '★ '+Number(hero.rating).toFixed(1) : '', runtimeText(hero.runtime)].filter(Boolean).forEach(function (t, i) {
       if (i) { var d = document.createElement('span'); d.className = 'dot'; meta.appendChild(d); }
       var s = document.createElement('span'); s.textContent = t; meta.appendChild(s);
     });
     $('heroOverview').textContent = hero.overview || '';
     setBackdrop($('heroBg'), hero);
-    $('heroPlan').addEventListener('click', function () { openPlan(hero); });
-    $('heroInfo').addEventListener('click', function () { openDetail(hero); });
+    $('heroPlan').onclick = function () { openPlan(hero); };
+    $('heroInfo').onclick = function () { openDetail(hero); };
   }
 
   /* ----- rows ----- */
@@ -320,17 +321,21 @@ catch (error) { console.error('TMDB service unavailable', error); getMovies = se
         var empty = results.querySelector('.empty'); if (empty) empty.remove();
         var seen = new Set(Array.from(grid.querySelectorAll('.card')).map(c => c.dataset.id));
         items.map(adapt).forEach(m => { byId[m.id] = m; if (!seen.has(m.id)) { grid.appendChild(cardNode(m)); seen.add(m.id); } });
+        let page=1; const more=document.createElement('button');more.className='btn btn-glass search-more';more.textContent='Load more results';more.hidden=items.totalPages<=1;results.append(more);
+        more.onclick=async()=>{more.disabled=true;more.textContent='Loading…';try{const next=await searchMovies(query,page+1);if(version!==searchVersion)return;page++;next.map(adapt).forEach(m=>{byId[m.id]=m;if(!seen.has(m.id)){seen.add(m.id);grid.append(cardNode(m));}});more.hidden=page>=next.totalPages;more.textContent='Load more results';}catch{more.textContent='Retry';}finally{more.disabled=false;}};
         if (!grid.children.length) { var p = document.createElement('p'); p.className='empty'; p.textContent='No matching titles. You can still use a custom movie.'; results.appendChild(p); }
       } catch (e) { if (version === searchVersion && input.value.trim() === query) { var p = document.createElement('p'); p.className='muted'; p.textContent='Online search unavailable. Local results still work.'; results.appendChild(p); } }
     }, 350);
   }
   input.addEventListener('input', scheduleSearch);
-  input.addEventListener('keydown', function (e) { if (e.key === 'Escape' && input.value) { input.value = ''; runSearch(); } });
-  $('searchClear').addEventListener('click', function () { input.value = ''; runSearch(); input.focus(); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Escape' && input.value) { input.value = ''; scheduleSearch(); } });
+  $('searchClear').addEventListener('click', function () { input.value = ''; scheduleSearch(); input.focus(); });
 
   /* ----- detail ----- */
   var detailDialog = $('detailDialog');
-  function openDetail(m) {
+  let detailVersion = 0;
+  async function openDetail(m) {
+    const version = ++detailVersion;
     state.movie = m;
     $('detailTitle').textContent = m.title;
     $('detailMeta').textContent = metaText(m);
@@ -340,6 +345,22 @@ catch (error) { console.error('TMDB service unavailable', error); getMovies = se
     p.appendChild(posterNode(m, 'w342'));
     setBackdrop($('detailBackdrop'), m);
     JU.openDialog(detailDialog);
+    const extra = $('detailExtra'); extra.textContent = 'Loading movie information…';
+    try {
+      const d = await getDetails(m);
+      if (version !== detailVersion || !detailDialog.open) return;
+      if (!d) { extra.textContent = 'Additional information unavailable.'; return; }
+      state.movie = {...m, ...d};
+      $('detailMeta').textContent = metaText(state.movie);
+      $('detailOverview').textContent = d.overview || m.overview || 'Synopsis unavailable.';
+      if (d.poster) { p.replaceChildren(posterNode(d,'w342')); setBackdrop($('detailBackdrop'),d); }
+      extra.replaceChildren();
+      for (const [label,value] of [['Genres',d.genres?.join(' · ')],['Release / first aired',d.releaseDate],['TMDB votes',d.votes],['Director / creator',d.director],['Cast',d.cast?.join(', ')],['Seasons',d.seasons]]) {
+        if (!value) continue; const line=document.createElement('p'); line.textContent=label+': '+value; extra.append(line);
+      }
+      if (d.trailer) { const a=document.createElement('a'); a.href='https://www.youtube.com/watch?v='+encodeURIComponent(d.trailer); a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='Watch trailer ↗'; extra.append(a); }
+    } catch { if(version===detailVersion) extra.textContent='Additional information unavailable. Reopen to retry.'; }
+
   }
   $('detailPlan').addEventListener('click', function () {
     JU.closeDialog(detailDialog);
@@ -426,31 +447,45 @@ catch (error) { console.error('TMDB service unavailable', error); getMovies = se
   JU.bindDialog(planDialog);
   renderHero();
   renderRows();
-  function adapt(m) { return { ...m, overview: m.description || m.overview || '', runtime: 0 }; }
-  const categories = [['trending','Trending Now'],['movies','Popular Movies'],['series','Popular Web Series'],['hollywood','Hollywood'],['bollywood','Bollywood'],['tollywood','Tollywood'],['anime','Anime Series'],['animeMovies','Anime Movies'],['kdrama','Korean Dramas'],['romance','Romantic Movies'],['horror','Horror Nights'],['comedy','Comedy'],['action','Action'],['thriller','Thrillers']];
-  async function loadCatalogue() {
-    const status = $('catalogueStatus'); let loaded = 0;
-    for (let i = 0; i < categories.length; i += 3) {
-      const batch = await Promise.allSettled(categories.slice(i,i+3).map(async ([key,title]) => ({key,title,movies:(await getMovies(key)).map(adapt)})));
-      for (const result of batch) {
-        if (result.status !== 'fulfilled' || !result.value.movies.length) continue;
-        const c = result.value; loaded++;
-        c.movies.forEach(m => { if (!byId[m.id]) all.push(m); byId[m.id]=m; });
-        const sec = document.createElement('section'); sec.className='row'; sec.setAttribute('aria-label',c.title);
-        sec.innerHTML='<div class="row-head"><h2>'+esc(c.title)+'</h2><button class="btn btn-glass" type="button">Load more</button></div><div class="row-body"><button class="row-nav prev" type="button" aria-label="Scroll left">'+JU.icon('chevron-left',26)+'</button><div class="track" role="list"></div><button class="row-nav next" type="button" aria-label="Scroll right">'+JU.icon('chevron-right',26)+'</button></div>';
-        const track=sec.querySelector('.track'), more=sec.querySelector('.row-head button'); let page=1;
-        const seen=new Set(); function append(items) { items.forEach(m=>{ if(seen.has(m.id)) return; seen.add(m.id); if(!byId[m.id]) all.push(m); byId[m.id]=m; track.appendChild(cardNode(m)); }); }
-        append(c.movies);
-        sec.querySelector('.prev').onclick=()=>track.scrollBy({left:-track.clientWidth*.85,behavior:'smooth'});
-        sec.querySelector('.next').onclick=()=>track.scrollBy({left:track.clientWidth*.85,behavior:'smooth'});
-        more.onclick=async()=>{more.disabled=true; more.textContent='Loading…'; try {const items=(await getMovies(c.key,page+1)).map(adapt); if(!items.length){more.textContent='No more titles';return;} page++;append(items);more.textContent='Load more';}catch(e){more.textContent='Retry';} more.disabled=false;};
-        $('rows').appendChild(sec);
-      }
-    }
-    status.textContent=loaded===categories.length?'':loaded?'Some online categories are unavailable. Your local collection is still available.':'Online catalogue unavailable. Check your API key and network.';
-    status.hidden=loaded===categories.length;
+  function adapt(m) { return { ...m, overview: m.description || m.overview || '' }; }
+  const categories = [['trending','Trending'],['barbie','Barbie'],['princess','Princess & fairy tales'],['family','Family'],['movies','Movies'],['series','Series'],['romance','Romance'],['fantasy','Fantasy'],['anime','Anime series'],['animeMovies','Anime films'],['kdrama','K-drama'],['hollywood','Hollywood'],['bollywood','Bollywood'],['tollywood','Tollywood'],['comedy','Comedy'],['action','Action'],['thriller','Thriller'],['horror','Horror'],['topRated','Top rated'],['upcoming','Upcoming']];
+  let active='trending', browseVersion=0;
+  const cache=new Map();
+  const tabs=$('categoryTabs');
+  function selectCategory(key) {
+    active=key; ++browseVersion;
+    tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
+    if(input.value) {input.value=''; scheduleSearch();}
+    showCategory();
   }
-  loadCatalogue();
+  for(const [key,title] of categories) { const b=document.createElement('button'); b.type='button'; b.dataset.key=key; b.textContent=title; b.onclick=()=>selectCategory(key); tabs.append(b); }
+  function showCategory() {
+    const rows=$('rows'); rows.replaceChildren();
+    const title=categories.find(c=>c[0]===active)[1];
+    const sec=document.createElement('section'); sec.className='browse-section';
+    sec.innerHTML='<div class="row-head"><h2>'+esc(title)+'</h2><span class="muted" data-count></span></div><div class="results-grid" role="list"></div><div class="load-area"><button type="button" class="btn btn-glass">Load more</button><p role="status"></p></div>';
+    rows.append(sec); rows.onclick=cardClick;
+    const grid=sec.querySelector('.results-grid'), more=sec.querySelector('button'), status=sec.querySelector('[role=status]');
+    const key=active, version=browseVersion;
+    let entry=cache.get(key); if(!entry){entry={page:0,total:1,items:[],seen:new Set()};cache.set(key,entry);}
+    function append(items){for(const m of items){byId[m.id]=m;grid.append(cardNode(m));} sec.querySelector('[data-count]').textContent=entry.items.length+' titles';}
+    append(entry.items);
+    async function load(){
+      more.disabled=true; more.textContent='Loading…'; status.textContent='';
+      try {const items=await getMovies(key,entry.page+1); if(version!==browseVersion)return;
+        entry.page++;entry.total=items.totalPages; const fresh=items.map(adapt).filter(m=>{if(entry.seen.has(m.id))return false;entry.seen.add(m.id);return true;});
+        entry.items.push(...fresh);append(fresh);
+        if(entry.page===1 && key==='trending'){const featured=fresh.find(m=>m.backdrop);if(featured){hero=featured;renderHero();}}
+        if(entry.page>1 && fresh.length) grid.children[grid.children.length-fresh.length].scrollIntoView({behavior:'smooth',block:'nearest'});
+        status.textContent=fresh.length?'': 'No new titles on this page.';
+      }catch(e){if(version===browseVersion){status.textContent='Could not load titles. Please retry.';more.textContent='Retry';more.disabled=false;}return;}
+      more.disabled=entry.page>=entry.total;more.textContent=more.disabled?'All titles loaded':'Load more';
+    }
+    more.onclick=load;more.disabled=entry.page>=entry.total; if(more.disabled)more.textContent='All titles loaded';
+    if(!entry.page)load();
+  }
+  $('catalogueStatus').hidden=true;
+  selectCategory('trending');
   if (JU.posters) JU.posters.load(all, refreshPosters).then(function () {
     refreshPosters();
     var st = JU.posters.stats, hint = document.querySelector('.search-hint');
