@@ -72,6 +72,15 @@ window.JUST_US_MOVIES = {
      "backdrop": null
     },
     {
+     "id": "the-barbie-diaries",
+     "title": "The Barbie Diaries",
+     "year": 2006,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
      "id": "barbie-in-the-12-dancing-princesses",
      "title": "Barbie in the 12 Dancing Princesses",
      "year": 2006,
@@ -81,9 +90,27 @@ window.JUST_US_MOVIES = {
      "backdrop": null
     },
     {
+     "id": "barbie-fairytopia-magic-of-the-rainbow",
+     "title": "Barbie Fairytopia: Magic of the Rainbow",
+     "year": 2007,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
      "id": "barbie-as-the-island-princess",
      "title": "Barbie as the Island Princess",
      "year": 2007,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-mariposa-and-her-butterfly-fairy-friends",
+     "title": "Barbie: Mariposa and Her Butterfly Fairy Friends",
+     "year": 2008,
      "runtime": null,
      "overview": "",
      "poster": null,
@@ -102,6 +129,15 @@ window.JUST_US_MOVIES = {
      "id": "barbie-in-a-christmas-carol",
      "title": "Barbie in A Christmas Carol",
      "year": 2008,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-presents-thumbelina",
+     "title": "Barbie Presents: Thumbelina",
+     "year": 2009,
      "runtime": null,
      "overview": "",
      "poster": null,
@@ -153,6 +189,24 @@ window.JUST_US_MOVIES = {
      "backdrop": null
     },
     {
+     "id": "barbie-a-perfect-christmas",
+     "title": "Barbie: A Perfect Christmas",
+     "year": 2011,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-in-a-mermaid-tale-2",
+     "title": "Barbie in A Mermaid Tale 2",
+     "year": 2012,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
      "id": "barbie-the-princess-and-the-popstar",
      "title": "Barbie: The Princess & the Popstar",
      "year": 2012,
@@ -164,6 +218,24 @@ window.JUST_US_MOVIES = {
     {
      "id": "barbie-in-the-pink-shoes",
      "title": "Barbie in the Pink Shoes",
+     "year": 2013,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-mariposa-and-the-fairy-princess",
+     "title": "Barbie: Mariposa & the Fairy Princess",
+     "year": 2013,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-and-her-sisters-in-a-pony-tale",
+     "title": "Barbie & Her Sisters in A Pony Tale",
      "year": 2013,
      "runtime": null,
      "overview": "",
@@ -189,6 +261,15 @@ window.JUST_US_MOVIES = {
      "backdrop": null
     },
     {
+     "id": "barbie-in-princess-power",
+     "title": "Barbie in Princess Power",
+     "year": 2015,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
      "id": "barbie-rock-n-royals",
      "title": "Barbie: Rock 'N Royals",
      "year": 2015,
@@ -198,9 +279,126 @@ window.JUST_US_MOVIES = {
      "backdrop": null
     },
     {
+     "id": "barbie-and-her-sisters-in-the-great-puppy-adventure",
+     "title": "Barbie & Her Sisters in The Great Puppy Adventure",
+     "year": 2015,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-spy-squad",
+     "title": "Barbie: Spy Squad",
+     "year": 2016,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
      "id": "barbie-star-light-adventure",
      "title": "Barbie: Star Light Adventure",
      "year": 2016,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-and-her-sisters-in-a-puppy-chase",
+     "title": "Barbie & Her Sisters in A Puppy Chase",
+     "year": 2016,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-video-game-hero",
+     "title": "Barbie: Video Game Hero",
+     "year": 2017,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-dolphin-magic",
+     "title": "Barbie: Dolphin Magic",
+     "year": 2017,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-princess-adventure",
+     "title": "Barbie: Princess Adventure",
+     "year": 2020,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-and-chelsea-the-lost-birthday",
+     "title": "Barbie & Chelsea: The Lost Birthday",
+     "year": 2021,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-big-city-big-dreams",
+     "title": "Barbie: Big City, Big Dreams",
+     "year": 2021,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-mermaid-power",
+     "title": "Barbie: Mermaid Power",
+     "year": 2022,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-epic-road-trip",
+     "title": "Barbie: Epic Road Trip",
+     "year": 2022,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-skipper-and-the-big-babysitting-adventure",
+     "title": "Barbie: Skipper and the Big Babysitting Adventure",
+     "year": 2023,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-and-stacie-to-the-rescue",
+     "title": "Barbie and Stacie to the Rescue",
+     "year": 2024,
+     "runtime": null,
+     "overview": "",
+     "poster": null,
+     "backdrop": null
+    },
+    {
+     "id": "barbie-and-teresa-recipe-for-friendship",
+     "title": "Barbie & Teresa: Recipe for Friendship",
+     "year": 2025,
      "runtime": null,
      "overview": "",
      "poster": null,
